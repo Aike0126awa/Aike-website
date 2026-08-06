@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no">
+
+    <title>Aike | 一个热爱计算机的咸鱼</title>
+    <meta name="description"
+        content="我是一名计算机专业的大学生，喜欢计算机的咸鱼一条，虽然懂得不多，但是这是我最喜欢的爱好吧。同时也喜欢各种游戏，FPS我的强项！沉浸在这个可能很完美的虚拟世界，起码能暂时忘掉这充满回忆该死的现实吧，应该。">
+    <meta name="keywords" content="nutssss,坚果,主页,博客,tqy,xhj">
+    <link rel="stylesheet" type="text/css" href="./css/FiraCode.css">
+    <link rel="stylesheet" type="text/css" href="./css/nutssss.css">
+    <link rel="icon" href="./favicon.ico">
+</head>
+
+<body>
+    <div id="box">
+        <div class="meBox">
+            <div class="headPhoto"></div>
+            <div class="meBox-title">
+                <p>I'm Aike</p>
+                <div class="fg"></div>
+            </div>
+            <div class="meBox-text">
+                <p>一个计算机系的孤独大学生</p>
+                <p>喜欢音游、Apex、我的世界等</p>
+                <p>好想被人爱...</p>
+            </div>
+
+
+        </div>
+
+        <div id="cmdBox">
+            <div class="cmd" id="window1">
+                <div class="title">
+                    <div class="title-left">
+                        <svg class="win-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4zm0 2h16v12H4V6zm2 2v2h2V8H6zm0 4v2h4v-2H6z"/>
+                        </svg>
+                        <span class="title-text">~:bash — Konsole</span>
+                        </div>
+                        <div class="win-btn-group">
+                            <div class="win-btn minimize"><span>—</span></div>
+                            <div class="win-btn maximize"><span>□</span></div>
+                            <div class="win-btn close"><span>✕</span></div>
+                        </div>
+                    </div>
+                <div class="cmdText">
+                    <span class="prompt">aike@aike-laptop: </span>
+                    <span class="path">~$</span>
+                    <span class="command">weather --location=ip --provider=tianqiapi.com</span>
+                    <div id="weather-info" class="weather-output">
+                        <iframe
+                            id="weather-widget"
+                            class="weather-widget"
+                            src="https://widget.tianqiapi.com/?style=tv&amp;skin=pitaya&amp;align=left&amp;color=272727&amp;fontsize=16&amp;paddingtop=0"
+                            title="根据公网 IP 自动定位的天气"
+                            width="100%"
+                            height="32"
+                            marginwidth="0"
+                            marginheight="0"
+                            frameborder="0"
+                            scrolling="no"
+                            loading="eager"
+                            allowtransparency="true">
+                        </iframe>
+                    </div>
+                    <span class="prompt">aike@aike-laptop: </span>
+                    <span class="path">~$</span>
+                    <span class="command">./aboutme.sh</span>
+                    <p>你好！我是Aike，欢迎来到我的主页！</p>
+                    <p>这里是我存放一些不知道什么东西的地方。</p>
+                    <span class="prompt">aike@aike-laptop: </span>
+                    <span class="path">~$</span>
+                </div>
+            </div>
+
+            <div class="cmd" id="window2">
+                <div class="title">
+                    <div class="title-left">
+                        <svg class="win-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4 4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4zm0 2h16v12H4V6zm2 2v2h2V8H6zm0 4v2h4v-2H6z"/>
+                        </svg>
+                        <span class="title-text">~:bash — Konsole</span>
+                        </div>
+                        <div class="win-btn-group">
+                            <div class="win-btn minimize"><span>—</span></div>
+                            <div class="win-btn maximize"><span>□</span></div>
+                            <div class="win-btn close"><span>✕</span></div>
+                        </div>
+                    </div>
+                <div class="cmdText">
+                    <span class="prompt">aike@aike-laptop: </span>
+                    <span class="path">~$</span>
+                    <span class="command">./links.sh</span>
+                    <p>我的其他站点：</p>
+                    <ul class="ul">
+                        <li><a href="https://github.com/Aike0126awa" target="_blank">Github</a></li>
+                        <li><a href="https://v.douyin.com/iNMmcLH1/" target="_blank">DouYin</a></li>
+                        <li><a href="https://space.bilibili.com/488108233" target="_blank">BiliBili</a></li>
+                    </ul>
+                    <span class="prompt">aike@aike-laptop: </span>
+                    <span class="path">~$</span>
+                    <span class="command">./tips.sh</span>
+                    <p>小贴士：如果你发现这个窗口在后面，可以点击这里将其置顶哦~</p>
+                    <p>非手机端用户可以拖动所有窗口哦！</p>
+                    <span class="prompt">aike@aike-laptop: </span>
+                    <span class="path">~$</span>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+        <p>2026 Aike. 开源项目修改 with Gemini.</p>
+    </div>
+
+    <!-- TianqiAPI iframe：无需 API Key，不指定 city 时按访客公网 IP 自动定位 -->
+
+    <script>
+        // 全局最高 z-index 计数器，保证最后点击的窗口始终在顶部
+        var highestZIndex = 10;
+
+        function bringToFront(elmnt) {
+            highestZIndex++;
+            elmnt.style.zIndex = highestZIndex;
+        }
+
+        function makeDraggable(elmnt) {
+            var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+            var header = elmnt.querySelector('.title');
+            
+            // 点击窗口内的任何位置（包括文字、标题栏等）立刻置顶
+            elmnt.addEventListener('mousedown', function() {
+                bringToFront(elmnt);
+            });
+
+            // 拖拽逻辑（仅按住顶部标题栏时可拖拽）
+            if (header) {
+                header.onmousedown = dragMouseDown;
+            } else {
+                elmnt.onmousedown = dragMouseDown;
+            }
+
+            function dragMouseDown(e) {
+                e = e || window.event;
+                // 点击右上角按钮时不触发拖拽
+                // 使用 closest 确保点到按钮的任何子元素都不会触发拖拽
+                if (e.target.closest('.win-btn')) return;
+
+                e.preventDefault();
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                document.onmouseup = closeDragElement;
+                document.onmousemove = elementDrag;
+            }
+
+            function elementDrag(e) {
+                e = e || window.event;
+                e.preventDefault();
+                pos1 = pos3 - e.clientX;
+                pos2 = pos4 - e.clientY;
+                pos3 = e.clientX;
+                pos4 = e.clientY;
+                elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+                elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+            }
+
+            function closeDragElement() {
+                document.onmouseup = null;
+                document.onmousemove = null;
+            }
+        }
+
+        makeDraggable(document.getElementById("window1"));
+        makeDraggable(document.getElementById("window2"));
+
+        // TianqiAPI 小组件支持透明背景和文字颜色参数。
+        // 深浅色变化时只更换 color 参数，不对图标做反色处理。
+        (function setupWeatherTheme() {
+            var weatherFrame = document.getElementById("weather-widget");
+            if (!weatherFrame) return;
+
+            var darkModeQuery = window.matchMedia
+                ? window.matchMedia("(prefers-color-scheme: dark)")
+                : null;
+
+            function updateWeatherTheme(event) {
+                var isDark = event && typeof event.matches === "boolean"
+                    ? event.matches
+                    : Boolean(darkModeQuery && darkModeQuery.matches);
+
+                var params = new URLSearchParams({
+                    style: "tv",
+                    skin: "pitaya",
+                    align: "left",
+                    color: isDark ? "EFF0F1" : "272727",
+                    fontsize: "16",
+                    paddingtop: "0"
+                });
+
+                // 不传 city：由小组件按照访问者公网 IP 自动定位。
+                var nextSrc = "https://widget.tianqiapi.com/?" + params.toString();
+                if (weatherFrame.getAttribute("src") !== nextSrc) {
+                    weatherFrame.setAttribute("src", nextSrc);
+                }
+            }
+
+            updateWeatherTheme(darkModeQuery);
+
+            if (!darkModeQuery) return;
+            if (typeof darkModeQuery.addEventListener === "function") {
+                darkModeQuery.addEventListener("change", updateWeatherTheme);
+            } else if (typeof darkModeQuery.addListener === "function") {
+                darkModeQuery.addListener(updateWeatherTheme);
+            }
+        })();
+        
+    </script>
+</body>
+
+</html>
