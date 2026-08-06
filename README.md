@@ -1,5 +1,5 @@
 # Aike-website
-一个以 **KDE Konsole 终端窗口**为视觉风格的个人主页，使用原生 HTML、CSS 和 JavaScript 编写，无需安装依赖或进行构建。
+一个以 **KDE Konsole 终端窗口** 为视觉风格的个人主页，使用原生 HTML、CSS 和 JavaScript 编写，无需安装依赖或进行构建。
 页面包含个人信息、常用链接、可拖动和缩放的终端窗口，以及根据访客公网 IP 自动定位的天气组件。
 
 ## 功能特点
@@ -39,6 +39,7 @@ Aike-website/
 
 ## 本地运行
 这是一个纯静态项目，可以直接双击打开 `index.html`。
+如果你想查看正式部署环境的效果，可以在项目目录启动本地HTTP服务进行多设备测试：
 如果你想查看正式部署环境的效果，可以在项目目录启动本地HTTP服务进行多设备测试：
 ```bash
 python3 -m http.server 8000
@@ -127,6 +128,7 @@ city: "上海"
 详细说明见：
 - [`docs/WEATHER-SETUP.md`](./docs/WEATHER-SETUP.md)
 - [`docs/WEATHER-PROVIDER-SWITCH.md`](./docs/WEATHER-PROVIDER-SWITCH.md)
+- 
 - 
 ## 深色与浅色模式
 主题使用系统设置自动切换：
