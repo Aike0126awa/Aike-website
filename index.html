@@ -98,6 +98,7 @@
                     <p>我的其他站点：</p>
                     <ul class="ul">
                         <li><a href="https://github.com/Aike0126awa" target="_blank">Github</a></li>
+			<li><a href="https://x.com/Aikeforever" target="_blank">X</a></li>
                         <li><a href="https://v.douyin.com/iNMmcLH1/" target="_blank">DouYin</a></li>
                         <li><a href="https://space.bilibili.com/488108233" target="_blank">BiliBili</a></li>
                     </ul>
@@ -115,8 +116,84 @@
     </div>
 
     <div id="footer">
-        <p>2026 Aike. 开源项目修改 with Gemini.</p>
+        <p>2026 Aike. VibeCoding最好（？）的使用者</p>
     </div>
+
+    <!-- 右下角音频播放器（手机端固定在底部） -->
+    <aside id="music-player" class="music-player" aria-label="背景音乐播放器">
+        <audio id="audio-element" preload="auto" autoplay></audio>
+
+        <div class="mp-main">
+            <div class="mp-cover-wrap" id="mp-cover-btn" title="点击展开/收起播放器">
+                <img id="mp-cover" class="mp-cover" alt="专辑封面" />
+                <span class="mp-playing-dot" aria-hidden="true"></span>
+            </div>
+
+            <div class="mp-info">
+                <div class="mp-title-row">
+                    <span id="mp-title" class="mp-title">星降る海</span>
+                    <span class="mp-badge">FLAC</span>
+                </div>
+                <div id="mp-artist" class="mp-artist" title="Aqu3ra / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！">
+                    Aqu3ra / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！
+                </div>
+                <div id="mp-album" class="mp-album" title="专辑：超かぐや姫！">
+                    超かぐや姫！
+                </div>
+            </div>
+
+            <div class="mp-actions">
+                <button id="mp-play-btn" class="mp-btn mp-play-btn" type="button" aria-label="播放" title="播放 / 暂停">
+                    <svg class="mp-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/>
+                    </svg>
+                    <svg class="mp-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/>
+                    </svg>
+                </button>
+                <button id="mp-collapse-btn" class="mp-btn mp-collapse-btn" type="button" aria-label="收起播放器" title="收起 / 展开">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="mp-controls">
+            <div class="mp-progress-row">
+                <span id="mp-current-time" class="mp-time">00:00</span>
+                <input id="mp-progress" class="mp-range mp-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" />
+                <span id="mp-duration" class="mp-time">04:13</span>
+            </div>
+
+            <div class="mp-bottom-row">
+                <button id="mp-loop-btn" class="mp-btn mp-sub-btn is-active" type="button" aria-label="单曲循环" title="单曲循环：开启">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="17 1 21 5 17 9"></polyline>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                        <polyline points="7 23 3 19 7 15"></polyline>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                </button>
+
+                <div class="mp-volume-wrap">
+                    <button id="mp-mute-btn" class="mp-btn mp-sub-btn" type="button" aria-label="静音" title="静音 / 取消静音">
+                        <svg class="mp-icon-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        </svg>
+                        <svg class="mp-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+                    <input id="mp-volume" class="mp-range mp-volume" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="音量" />
+                </div>
+            </div>
+        </div>
+    </aside>
 
     <!-- TianqiAPI iframe：无需 API Key，不指定 city 时按访客公网 IP 自动定位 -->
 
@@ -216,6 +293,239 @@
                 darkModeQuery.addEventListener("change", updateWeatherTheme);
             } else if (typeof darkModeQuery.addListener === "function") {
                 darkModeQuery.addListener(updateWeatherTheme);
+            }
+        })();
+
+        // 右下角 / 手机端底部音频播放器
+        (function setupMusicPlayer() {
+            var TRACK = {
+                title: "星降る海",
+                artist: "Aqu3ra / 月見ヤチヨ(cv.早見沙織) / 超かぐや姫！",
+                album: "超かぐや姫！",
+                durationFallback: 253.44,
+                audioSegments: ["music", "Aqu3ra; 月見ヤチヨ(cv.早見沙織); 超かぐや姫！", "超かぐや姫！", "01 - 星降る海.flac"],
+                coverSegments: ["music", "Aqu3ra; 月見ヤチヨ(cv.早見沙織); 超かぐや姫！", "超かぐや姫！", "Folder.jpg"]
+            };
+
+            function buildRelativeUrl(segments) {
+                return "./" + segments.map(encodeURIComponent).join("/");
+            }
+
+            function formatTime(sec) {
+                if (!isFinite(sec) || sec < 0) return "00:00";
+                var total = Math.floor(sec);
+                var m = Math.floor(total / 60);
+                var s = total % 60;
+                return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+            }
+
+            var player = document.getElementById("music-player");
+            var audio = document.getElementById("audio-element");
+            var coverImg = document.getElementById("mp-cover");
+            var coverBtn = document.getElementById("mp-cover-btn");
+            var titleEl = document.getElementById("mp-title");
+            var artistEl = document.getElementById("mp-artist");
+            var albumEl = document.getElementById("mp-album");
+            var playBtn = document.getElementById("mp-play-btn");
+            var collapseBtn = document.getElementById("mp-collapse-btn");
+            var progressInput = document.getElementById("mp-progress");
+            var currentTimeEl = document.getElementById("mp-current-time");
+            var durationEl = document.getElementById("mp-duration");
+            var loopBtn = document.getElementById("mp-loop-btn");
+            var muteBtn = document.getElementById("mp-mute-btn");
+            var volumeInput = document.getElementById("mp-volume");
+
+            if (!player || !audio) return;
+
+            var audioUrl = buildRelativeUrl(TRACK.audioSegments);
+            var coverUrl = buildRelativeUrl(TRACK.coverSegments);
+
+            audio.src = audioUrl;
+            audio.loop = true;
+            audio.volume = 0.5;
+            volumeInput.value = "0.5";
+
+            coverImg.src = coverUrl;
+            titleEl.textContent = TRACK.title;
+            artistEl.textContent = TRACK.artist;
+            artistEl.title = TRACK.artist;
+            albumEl.textContent = TRACK.album;
+            albumEl.title = "专辑：" + TRACK.album;
+            durationEl.textContent = formatTime(TRACK.durationFallback);
+
+            var isSeeking = false;
+            var lastVolume = audio.volume;
+
+            function setRangeFill(input, ratio) {
+                var pct = Math.max(0, Math.min(100, ratio * 100));
+                input.style.setProperty("--mp-fill", pct + "%");
+            }
+
+            setRangeFill(progressInput, 0);
+            setRangeFill(volumeInput, audio.volume);
+
+            function syncPlayState() {
+                var playing = !audio.paused && !audio.ended;
+                player.classList.toggle("is-playing", playing);
+                playBtn.setAttribute("aria-label", playing ? "暂停" : "播放");
+            }
+
+            function syncMuteState() {
+                var muted = audio.muted || audio.volume === 0;
+                player.classList.toggle("is-muted", muted);
+                muteBtn.setAttribute("aria-label", muted ? "取消静音" : "静音");
+            }
+
+            function togglePlay() {
+                if (audio.paused) {
+                    var p = audio.play();
+                    if (p && typeof p.catch === "function") {
+                        p.catch(function () {});
+                    }
+                } else {
+                    audio.pause();
+                }
+            }
+
+            playBtn.addEventListener("click", togglePlay);
+
+            collapseBtn.addEventListener("click", function () {
+                var collapsed = player.classList.toggle("is-collapsed");
+                collapseBtn.setAttribute("aria-label", collapsed ? "展开播放器" : "收起播放器");
+            });
+
+            coverBtn.addEventListener("click", function () {
+                if (player.classList.contains("is-collapsed")) {
+                    player.classList.remove("is-collapsed");
+                    collapseBtn.setAttribute("aria-label", "收起播放器");
+                }
+            });
+
+            loopBtn.addEventListener("click", function () {
+                audio.loop = !audio.loop;
+                loopBtn.classList.toggle("is-active", audio.loop);
+                loopBtn.title = audio.loop ? "单曲循环：开启" : "单曲循环：关闭";
+            });
+
+            muteBtn.addEventListener("click", function () {
+                if (audio.muted || audio.volume === 0) {
+                    audio.muted = false;
+                    audio.volume = lastVolume > 0 ? lastVolume : 0.5;
+                    volumeInput.value = String(audio.volume);
+                } else {
+                    lastVolume = audio.volume;
+                    audio.muted = true;
+                }
+                setRangeFill(volumeInput, audio.muted ? 0 : audio.volume);
+                syncMuteState();
+            });
+
+            volumeInput.addEventListener("input", function () {
+                var val = parseFloat(volumeInput.value);
+                audio.volume = isNaN(val) ? 0.5 : val;
+                audio.muted = audio.volume === 0;
+                if (audio.volume > 0) lastVolume = audio.volume;
+                setRangeFill(volumeInput, audio.muted ? 0 : audio.volume);
+                syncMuteState();
+            });
+
+            audio.addEventListener("loadedmetadata", function () {
+                if (isFinite(audio.duration) && audio.duration > 0) {
+                    durationEl.textContent = formatTime(audio.duration);
+                }
+            });
+
+            audio.addEventListener("timeupdate", function () {
+                if (isSeeking) return;
+                var dur = isFinite(audio.duration) && audio.duration > 0
+                    ? audio.duration
+                    : TRACK.durationFallback;
+                var cur = audio.currentTime || 0;
+                var ratio = dur > 0 ? cur / dur : 0;
+                progressInput.value = (ratio * 100).toFixed(2);
+                setRangeFill(progressInput, ratio);
+                currentTimeEl.textContent = formatTime(cur);
+            });
+
+            progressInput.addEventListener("input", function () {
+                isSeeking = true;
+                var dur = isFinite(audio.duration) && audio.duration > 0
+                    ? audio.duration
+                    : TRACK.durationFallback;
+                var ratio = parseFloat(progressInput.value) / 100;
+                setRangeFill(progressInput, ratio);
+                currentTimeEl.textContent = formatTime(ratio * dur);
+            });
+
+            function commitSeek() {
+                if (!isSeeking) return;
+                var dur = isFinite(audio.duration) && audio.duration > 0
+                    ? audio.duration
+                    : TRACK.durationFallback;
+                var ratio = parseFloat(progressInput.value) / 100;
+                if (isFinite(dur) && dur > 0) {
+                    audio.currentTime = Math.max(0, Math.min(dur, ratio * dur));
+                }
+                isSeeking = false;
+            }
+
+            progressInput.addEventListener("change", commitSeek);
+            progressInput.addEventListener("mouseup", commitSeek);
+            progressInput.addEventListener("touchend", commitSeek);
+
+            audio.addEventListener("play", syncPlayState);
+            audio.addEventListener("pause", syncPlayState);
+            audio.addEventListener("ended", syncPlayState);
+
+            // 尝试自动播放；若被浏览器自动播放策略拦截，则在用户首次任意交互时自动开始播放
+            function removeUnlockListeners() {
+                document.removeEventListener("pointerdown", unlockAutoplay);
+                document.removeEventListener("keydown", unlockAutoplay);
+                document.removeEventListener("touchstart", unlockAutoplay);
+            }
+
+            function unlockAutoplay(e) {
+                removeUnlockListeners();
+                if (e && e.target && e.target.closest && e.target.closest("#mp-play-btn")) {
+                    return;
+                }
+                if (audio.paused) {
+                    var p = audio.play();
+                    if (p && typeof p.catch === "function") {
+                        p.catch(function () {});
+                    }
+                }
+            }
+
+            function tryAutoplay() {
+                var playPromise = audio.play();
+                if (playPromise && typeof playPromise.then === "function") {
+                    playPromise.then(function () {
+                        syncPlayState();
+                    }).catch(function () {
+                        document.addEventListener("pointerdown", unlockAutoplay, { passive: true });
+                        document.addEventListener("keydown", unlockAutoplay, { passive: true });
+                        document.addEventListener("touchstart", unlockAutoplay, { passive: true });
+                    });
+                }
+            }
+
+            tryAutoplay();
+
+            // 系统媒体中心 / 手机锁屏元数据
+            if ("mediaSession" in navigator) {
+                try {
+                    navigator.mediaSession.metadata = new MediaMetadata({
+                        title: TRACK.title,
+                        artist: TRACK.artist,
+                        album: TRACK.album,
+                        artwork: [
+                            { src: coverUrl, sizes: "512x512", type: "image/jpeg" }
+                        ]
+                    });
+                    navigator.mediaSession.setActionHandler("play", function () { audio.play(); });
+                    navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
+                } catch (e) {}
             }
         })();
         
